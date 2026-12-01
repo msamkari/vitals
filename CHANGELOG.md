@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.2.4 (2026-12-01)
+- Skill text only: run the script with the Bash tool as a single command, and let the script report a missing config instead of listing files first. This avoids permission denials seen with compound or PowerShell commands. Script, permissions and behaviour are unchanged.
+
 ## 0.2.3 (2026-11-15)
 Round-2 adversarial findings, fixed here:
 - Root confinement for every config path: `items.require`, `items.manifest`, `state_fresh` state files, `sync` targets and sources and every glob are judged from their text first (absolute, rooted, UNC, drive-letter, `..`, NUL) and reported as `FAIL ... outside the project root`; such a path is never looked up, so there is no existence oracle and a UNC entry cannot make the OS contact another host. Silent skips of outside entries became FAILs.
